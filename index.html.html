@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inflation Drive: Mechanics, Drivers, and Economic Impact | BBA Academic Project</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e5edff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        },
+                        econ: {
+                            danger: '#ef4444',
+                            warning: '#f59e0b',
+                            success: '#10b981',
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Custom print stylesheet for academic export */
+        @media print {
+            nav, footer, .no-print, button {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-xl {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .break-inside-avoid {
+                page-break-inside: avoid;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Academic Header Banner -->
+    <aside class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800 flex justify-between items-center" aria-label="Academic project metadata">
+        <div class="flex items-center space-x-3 max-w-7xl mx-auto w-full">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-blue-900/60 text-blue-300 border border-blue-700/50">
+                <i class="fa-solid fa-graduation-cap mr-1.5"></i> BBA Academic Project
+            </span>
+            <span class="hidden sm:inline text-slate-400">Department of Business Economics & Finance</span>
+            <span class="hidden md:inline text-slate-600">|</span>
+            <span class="hidden md:inline text-slate-400">Course: Macroeconomic Theory & Business Cycles</span>
+            <div class="ml-auto flex items-center space-x-4">
+                <span class="text-slate-400">Term: Year II / Semester IV</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950 text-emerald-400 border border-emerald-800">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> Peer-Reviewed Draft
+                </span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Project Identity -->
+                <a href="#overview" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-chart-line-up"></i> %
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold tracking-tight text-slate-900 block leading-tight">INFLATION DRIVE</span>
+                        <span class="text-[11px] font-semibold text-blue-600 uppercase tracking-wider block">Mechanics & Policy Analysis</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                    <a href="#overview" class="hover:text-blue-600 transition-colors">Overview</a>
+                    <a href="#drivers" class="hover:text-blue-600 transition-colors">Core Drivers</a>
+                    <a href="#calculator" class="hover:text-blue-600 transition-colors">Purchasing Power Lab</a>
+                    <a href="#impact-matrix" class="hover:text-blue-600 transition-colors">Impact Matrix</a>
+                    <a href="#policy-sandbox" class="hover:text-blue-600 transition-colors">Policy Simulator</a>
+                    <a href="#case-studies" class="hover:text-blue-600 transition-colors">Case Studies</a>
+                </nav>
+
+                <!-- Actions: Print / Export Modal -->
+                <div class="flex items-center space-x-3">
+                    <!-- Currency Switcher Pill -->
+                    <div class="hidden sm:flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-semibold">
+                        <button id="curr-inr" onclick="setCurrency('₹')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition-all">₹ INR</button>
+                        <button id="curr-usd" onclick="setCurrency('$')" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all">$ USD</button>
+                    </div>
+
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-300 transition-colors shadow-sm">
+                        <i class="fa-solid fa-print mr-1.5"></i> Print Document
+                    </button>
+                    <button onclick="openSummaryModal()" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-md shadow-blue-500/20 transition-all hover:shadow-lg">
+                        <i class="fa-solid fa-file-contract mr-1.5"></i> Executive Summary
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#overview" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-blue-600">Overview</a>
+            <a href="#drivers" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-blue-600">Core Drivers</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-blue-600">Purchasing Power Lab</a>
+            <a href="#impact-matrix" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-blue-600">Impact Matrix</a>
+            <a href="#policy-sandbox" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-blue-600">Policy Simulator</a>
+            <a href="#case-studies" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 hover:text-blue-600">Case Studies</a>
+            <div class="pt-2 flex items-center justify-between border-t border-slate-100">
+                <span class="text-xs text-slate-500 font-medium">Currency:</span>
+                <div class="flex space-x-2">
+                    <button onclick="setCurrency('₹'); toggleMobileMenu()" class="px-3 py-1 bg-slate-100 rounded text-xs font-semibold">₹ INR</button>
+                    <button onclick="setCurrency('$'); toggleMobileMenu()" class="px-3 py-1 bg-slate-100 rounded text-xs font-semibold">$ USD</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- SECTION 1: HERO & EXECUTIVE OVERVIEW -->
+        <section id="overview" class="pt-2">
+            <!-- Academic Sub-header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+                <div class="flex items-center space-x-2">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">BBA Applied Research</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-xs font-medium text-slate-500">Subject: Managerial Economics & Monetary Policy</span>
+                </div>
+                <div class="text-xs text-slate-500 font-mono">
+                    <i class="fa-regular fa-calendar-check mr-1"></i> Academic Year 2024–2025
+                </div>
+            </div>
+
+            <!-- Hero Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Inflation Drive: <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600">
+                            Mechanics, Transmission & Economic Impact
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                        An empirical and analytical study examining how aggregate demand spikes, supply shocks, wage spirals, and monetary expansion drive general price levels upward — eroding purchasing power and dictating corporate bottom lines.
+                    </p>
+
+                    <!-- Key Research Questions Tags -->
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200/80 text-slate-700 font-medium">
+                            <i class="fa-solid fa-magnifying-glass-chart mr-1 text-blue-600"></i> CPI vs WPI Dynamics
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200/80 text-slate-700 font-medium">
+                            <i class="fa-solid fa-arrows-split-up-and-left mr-1 text-indigo-600"></i> Wage-Price Inertia
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200/80 text-slate-700 font-medium">
+                            <i class="fa-solid fa-building-columns mr-1 text-emerald-600"></i> Central Bank Tightening
+                        </span>
+                    </div>
+
+                    <!-- Call to action buttons -->
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="#calculator" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm shadow-md shadow-blue-500/25 transition-all inline-flex items-center">
+                            Run Purchasing Power Lab <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="#policy-sandbox" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-medium text-sm transition-all inline-flex items-center">
+                            Central Bank Sandbox <i class="fa-solid fa-sliders ml-2 text-slate-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Economic Snapshot Widget (Hero Dashboard Card) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xl shadow-slate-200/50 space-y-5">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Macro Indicator Matrix</h2>
+                                <p class="text-xs text-slate-500">Benchmark Reference Metrics</p>
+                            </div>
+                            <span class="px-2 py-1 text-[11px] font-mono bg-amber-50 text-amber-700 border border-amber-200 rounded">
+                                Cycle: Mid-Cycle Disinflation
+                            </span>
+                        </div>
+
+                        <!-- 4 Stat Counters -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                <span class="text-xs text-slate-500 block mb-1">Headline CPI Target</span>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-2xl font-bold text-slate-900 font-mono">4.0%</span>
+                                    <span class="text-xs text-slate-400">±2%</span>
+                                </div>
+                                <span class="text-[11px] text-emerald-600 font-medium"><i class="fa-solid fa-arrow-trend-down"></i> RBI / Global Band</span>
+                            </div>
+
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                <span class="text-xs text-slate-500 block mb-1">Global Peak CPI ('22)</span>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-2xl font-bold text-red-600 font-mono">9.1%</span>
+                                    <span class="text-xs text-slate-400">YoY</span>
+                                </div>
+                                <span class="text-[11px] text-rose-600 font-medium"><i class="fa-solid fa-triangle-exclamation"></i> 40-Yr High Surge</span>
+                            </div>
+
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                <span class="text-xs text-slate-500 block mb-1">Neutral Policy Rate</span>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-2xl font-bold text-slate-900 font-mono">6.50%</span>
+                                    <span class="text-xs text-slate-400">Repo</span>
+                                </div>
+                                <span class="text-[11px] text-blue-600 font-medium">Contractionary Stance</span>
+                            </div>
+
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                <span class="text-xs text-slate-500 block mb-1">Real Interest Rate</span>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-2xl font-bold text-emerald-600 font-mono">+1.8%</span>
+                                </div>
+                                <span class="text-[11px] text-emerald-700 font-medium">Nominal Rate - CPI</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart or Visual Bar -->
+                        <div class="pt-2">
+                            <div class="flex justify-between text-xs text-slate-600 mb-1.5 font-medium">
+                                <span>Theoretical Inflation Tolerance Band</span>
+                                <span class="font-mono text-slate-800">Current: In Target Zone</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden flex">
+                                <div class="bg-emerald-500 h-full w-[25%]" title="Deflationary Risk (<2%)"></div>
+                                <div class="bg-blue-500 h-full w-[35%]" title="Target Band (2% - 6%)"></div>
+                                <div class="bg-amber-400 h-full w-[20%]" title="Moderate Strain (6% - 8%)"></div>
+                                <div class="bg-rose-500 h-full w-[20%]" title="Severe Risk (>8%)"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
+                                <span>0%</span>
+                                <span>2%</span>
+                                <span>6% (Upper Tolerance)</span>
+                                <span>10%+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE FOUR CORE DRIVERS OF INFLATION -->
+        <section id="drivers" class="space-y-6 pt-4">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-blue-600 tracking-widest uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                    Theoretical Foundation
+                </span>
+                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">The Inflation Drive: Four Foundational Mechanics</h2>
+                <p class="text-sm text-slate-600">
+                    Modern inflationary episodes are rarely mono-causal. They stem from imbalances in goods demand, supply rigidities, wage expectations, and monetary oversupply.
+                </p>
+            </div>
+
+            <!-- Interactive Tabbed / Card Structure -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Driver 1: Demand-Pull -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono font-semibold text-blue-600 uppercase tracking-wider">Pillar 01</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Demand-Pull</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">Aggregate Demand > Aggregate Supply</p>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Occurs when aggregate demand outpaces productive capacity at full employment ("too much money chasing too few goods"). Driven by fiscal stimulus, aggressive consumer credit, and sudden export surges.
+                        </p>
+                        
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1">
+                            <span class="font-semibold text-slate-700 block">Transmission Mechanism:</span>
+                            <span class="text-slate-600 block">Stimulus Checks / Low Rates → Household Liquidity Surges → Suppliers Gain Pricing Power.</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Keynesian Gap:</span>
+                        <span class="font-mono font-bold text-blue-600">Y > Y* (Inflationary Gap)</span>
+                    </div>
+                </div>
+
+                <!-- Driver 2: Cost-Push -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">Pillar 02</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Cost-Push</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">Leftward Shift in AS Curve</p>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Triggered by sudden hikes in production costs, such as crude oil spikes, freight rate surges, raw material embargoes, or geopolitical supply shocks. Businesses protect margins by shifting costs to retail prices.
+                        </p>
+                        
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1">
+                            <span class="font-semibold text-slate-700 block">Transmission Mechanism:</span>
+                            <span class="text-slate-600 block">Energy/Chip Deficit → Industrial Input Cost Escalation → Gross Margin Preservation via Price Hikes.</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Macro Hazard:</span>
+                        <span class="font-mono font-bold text-amber-600">Stagflation Risk</span>
+                    </div>
+                </div>
+
+                <!-- Driver 3: Built-In / Wage-Price Spiral -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-bold group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-arrows-spin"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono font-semibold text-purple-600 uppercase tracking-wider">Pillar 03</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Wage-Price Spiral</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">Built-In Psychological Inertia</p>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Driven by future inflation expectations. As living costs escalate, workers demand higher nominal compensation. Firms offset higher labor overheads by raising end-product tariffs, creating self-fulfilling loops.
+                        </p>
+                        
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1">
+                            <span class="font-semibold text-slate-700 block">Transmission Mechanism:</span>
+                            <span class="text-slate-600 block">Cost of Living ↑ → Wage Demands ↑ → Unit Labor Cost ↑ → Final Retail Prices ↑.</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Key Anchor:</span>
+                        <span class="font-mono font-bold text-purple-600">Inflation Expectations (πᵉ)</span>
+                    </div>
+                </div>
+
+                <!-- Driver 4: Monetary & Fiscal Oversupply -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-money-bill-trend-up"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono font-semibold text-emerald-600 uppercase tracking-wider">Pillar 04</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">Monetary Drivers</h3>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5">Quantity Theory: MV = PY</p>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Milton Friedman's classical maxim: sustained inflation is fundamentally monetary. Prolonged Quantitative Easing (QE) and zero-interest rate policies expand money aggregates (M2) far ahead of real GDP capacity.
+                        </p>
+                        
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1">
+                            <span class="font-semibold text-slate-700 block">Transmission Mechanism:</span>
+                            <span class="text-slate-600 block">Central Bank Balance Sheet Expansion → Excess Bank Reserves → Currency Devaluation.</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Core Equation:</span>
+                        <span class="font-mono font-bold text-emerald-600">%ΔM + %ΔV = %ΔP + %ΔY</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical CPI Decomposition Chart Visual -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mt-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center pb-4 border-b border-slate-100 gap-3">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Empirical CPI Component Breakdown (Historical Cycle)</h3>
+                        <p class="text-xs text-slate-500">How energy, food, and core services alternate as primary drivers of inflation</p>
+                    </div>
+                    <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-md self-start">
+                        Weighted Index (Indexed 100)
+                    </span>
+                </div>
+                <div class="h-72 w-full mt-4">
+                    <canvas id="cpiDecompositionChart"></canvas>
+                </div>
+                <div class="text-[11px] text-slate-400 text-center mt-2">
+                    *Source: Synthesized for BBA Macroeconomics Analysis based on central bank historical CPI basket weights.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE PURCHASING POWER & INFLATION CALCULATOR -->
+        <section id="calculator" class="bg-gradient-to-br from-slate-900 via-slate-850 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <!-- Background glow styling -->
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-8">
+                <!-- Section Header -->
+                <div class="max-w-2xl">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                        Quantitative Analysis Module
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3">
+                        Purchasing Power & Real Value Depreciation Lab
+                    </h2>
+                    <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                        Demonstrates the "silent tax" of inflation over time. Assess how rising price indices degrade the real economic value of uninvested capital and fixed corporate cash reserves.
+                    </p>
+                </div>
+
+                <!-- Calculator Interface Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Inputs Form (5 cols) -->
+                    <div class="lg:col-span-5 bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 space-y-5">
+                        <div class="flex justify-between items-center pb-2 border-b border-white/10">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Simulation Variables</span>
+                            <span class="text-xs font-mono text-blue-400" id="current-currency-indicator">Currency: ₹ (INR)</span>
+                        </div>
+
+                        <!-- Amount Input -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5 flex justify-between">
+                                <span>Initial Capital / Cash Reserves</span>
+                                <span class="font-mono text-blue-300" id="display-principal">₹ 1,000,000</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-mono text-sm" id="input-currency-symbol">₹</span>
+                                <input type="number" id="calc-principal" value="1000000" min="1000" step="5000" 
+                                    class="w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-sm text-white focus:ring-2 focus:ring-blue-500 focus:outline-none font-mono">
+                            </div>
+                        </div>
+
+                        <!-- Inflation Rate Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-medium text-slate-300 mb-1.5">
+                                <span>Annual Inflation Rate (% YoY)</span>
+                                <span class="font-mono font-bold text-amber-400 text-sm" id="display-inflation">6.5%</span>
+                            </div>
+                            <input type="range" id="calc-inflation" min="1" max="25" step="0.5" value="6.5" 
+                                class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
+                                <span>2.0% (Target)</span>
+                                <span>6.0% (Elevated)</span>
+                                <span>15%+ (Hyper)</span>
+                            </div>
+                        </div>
+
+                        <!-- Time Horizon Slider -->
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-medium text-slate-300 mb-1.5">
+                                <span>Holding Horizon (Years)</span>
+                                <span class="font-mono font-bold text-blue-400 text-sm" id="display-years">10 Years</span>
+                            </div>
+                            <input type="range" id="calc-years" min="1" max="30" step="1" value="10" 
+                                class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
+                                <span>1 Year</span>
+                                <span>15 Years</span>
+                                <span>30 Years</span>
+                            </div>
+                        </div>
+
+                        <!-- Rule of 72 Quick Note -->
+                        <div class="p-3 bg-blue-950/40 rounded-xl border border-blue-800/40 text-xs space-y-1">
+                            <span class="font-semibold text-blue-300 flex items-center">
+                                <i class="fa-solid fa-calculator mr-1.5"></i> BBA Analytical Rule of 72:
+                            </span>
+                            <p class="text-slate-300 text-[11px] leading-relaxed">
+                                At <span id="r72-rate" class="font-mono text-amber-300">6.5%</span> annual inflation, the real buying power of uninvested capital will be cut in half in approximately 
+                                <span id="r72-years" class="font-mono font-bold text-white underline">11.1 years</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Output Dashboard & Visual (7 cols) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Key Output Metric Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                                <span class="text-slate-400 text-xs block mb-1">Future Real Purchasing Power</span>
+                                <span id="calc-real-value" class="text-xl sm:text-2xl font-bold text-white font-mono block">₹ 532,726</span>
+                                <span class="text-[11px] text-slate-400">Equivalent baseline goods</span>
+                            </div>
+
+                            <div class="bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                                <span class="text-slate-400 text-xs block mb-1">Total Purchasing Power Loss</span>
+                                <span id="calc-loss-pct" class="text-xl sm:text-2xl font-bold text-rose-400 font-mono block">-46.7%</span>
+                                <span class="text-[11px] text-rose-300/80">Eroded to price inflation</span>
+                            </div>
+
+                            <div class="bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                                <span class="text-slate-400 text-xs block mb-1">Nominal Cost in Year T</span>
+                                <span id="calc-future-cost" class="text-xl sm:text-2xl font-bold text-amber-400 font-mono block">₹ 1,877,137</span>
+                                <span class="text-[11px] text-slate-400">To buy same basket</span>
+                            </div>
+                        </div>
+
+                        <!-- Real Purchasing Power Trajectory Chart -->
+                        <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/10">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-semibold text-slate-300">Real Purchasing Power Decay Over Time</span>
+                                <span class="text-[10px] font-mono text-slate-400">Model: P_t = P_0 / (1 + i)^t</span>
+                            </div>
+                            <div class="h-64 w-full">
+                                <canvas id="purchasingPowerChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: MACROECONOMIC IMPACT MATRIX -->
+        <section id="impact-matrix" class="space-y-6 pt-4">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                    Stakeholder Transmission
+                </span>
+                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Macroeconomic Impact Matrix</h2>
+                <p class="text-sm text-slate-600">
+                    Evaluate how sustained price shifts redistribute economic wealth across corporations, households, and capital markets.
+                </p>
+            </div>
+
+            <!-- Segmented Selector Tabs -->
+            <div class="flex justify-center">
+                <div class="inline-flex p-1 bg-slate-200/80 rounded-xl space-x-1" role="tablist">
+                    <button onclick="switchImpactTab('corporate')" id="tab-btn-corporate" class="px-5 py-2 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm">
+                        <i class="fa-solid fa-building mr-1.5"></i> Corporate & SMEs
+                    </button>
+                    <button onclick="switchImpactTab('consumer')" id="tab-btn-consumer" class="px-5 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-users mr-1.5"></i> Household Budgets
+                    </button>
+                    <button onclick="switchImpactTab('markets')" id="tab-btn-markets" class="px-5 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-landmark mr-1.5"></i> Financial Markets & Debt
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: CORPORATE & SME IMPACT -->
+            <div id="tab-content-corporate" class="impact-panel grid grid-cols-1 md:grid-cols-3 gap-6 transition-opacity duration-300">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-percent"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700">Gross Margin Squeeze</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Input Cost Elasticity & Pricing Power</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Firms lacking monopolistic moats or strong brand equity cannot pass 100% of material cost increases onto end consumers without suffering elastic volume destruction.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: EBITDA Margin Compression
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">Inventory Distortion</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Working Capital & LIFO/FIFO Mismatch</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Holding inventory during high inflation generates artificial phantom profits under FIFO accounting while simultaneously requiring significantly higher working capital lines to restock depleted raw goods.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Cash Conversion Cycle (CCC) Expansion
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">Capex Stoppage</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Hurdle Rates & Project Deferrals</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        As central banks hike benchmark rates to tackle inflation, the Weighted Average Cost of Capital (WACC) rises, causing Net Present Values (NPV) to drop and halting long-term capital investments.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Real WACC vs Return on Capital (ROIC)
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CONSUMER BEHAVIOR & HOUSEHOLDS -->
+            <div id="tab-content-consumer" class="impact-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6 transition-opacity duration-300">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700">Regressive Tax</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Engel's Law & Low-Income Vulnerability</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Inflation disproportionately punishes lower-income deciles who spend up to 50–60% of their net disposable income on inelastic essentials like staples and utilities, leaving zero margin for discretionary savings.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Inelastic vs Elastic Basket Split
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-tag"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-purple-50 text-purple-700">Down-Trading</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Shrinkflation & Private-Label Migration</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Consumers respond through substitution effects: abandoning premium brands for supermarket white-labels, cutting luxury dining, or consuming downsized packaged goods (hidden shrinkflation).
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Cross-Price Elasticity of Demand
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">Debt Traps</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Personal Savings Depletion & Revolving Credit</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        To maintain standard of living amidst negative real wage growth, households tap into emergency liquid savings and expand high-interest unsecured credit card debt balances.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Household Debt-to-Income Ratio
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: FINANCIAL MARKETS & DEBT -->
+            <div id="tab-content-markets" class="impact-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6 transition-opacity duration-300">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Borrowers vs Creditors</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Real Wealth Redistribution</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Unanticipated inflation benefits fixed-rate borrowers (including sovereign governments) who repay existing long-term liabilities with depreciated currency, transferring real wealth away from fixed-income savers.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Concept: Fisher Equation Redistribution
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-arrow-down-wide-short"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">Bond Carnage</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Bond Yield Re-pricing & Duration Risk</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        As bond yields spike to offer positive real yields, bond prices plummet inversely. Long-duration government and corporate bonds experience historic capital losses.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Macaulay Duration & Bond Price Convexity
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </span>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Equity Valuation</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">P/E Multiple Contraction</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Higher discount rates (risk-free rate + equity risk premium) compress equity Price-to-Earnings ratios, hitting high-multiple growth and tech stocks whose earnings lie far into the future.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-mono text-slate-500">
+                        Metric: Discounted Cash Flow (DCF) Sensitivity
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CENTRAL BANK PLAYBOOK & POLICY SIMULATOR -->
+        <section id="policy-sandbox" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+                <div>
+                    <span class="text-xs font-bold text-emerald-600 tracking-widest uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                        Monetary Policy Sandbox
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-2">
+                        Central Bank Transmission Engine
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                        Simulate the trade-offs faced by monetary authorities (RBI, Federal Reserve, ECB). Adjust policy interest rates and liquidity requirements to observe forecasted impacts on inflation versus economic growth.
+                    </p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="resetPolicyDefaults()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+                        <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Reset Neutral Stance
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulator Interactive Controls & Response Dashboard -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Controls Column (5 cols) -->
+                <div class="lg:col-span-5 space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Monetary Levers (Adjust Parameters)</h3>
+
+                    <!-- Lever 1: Policy Repo Rate -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs font-semibold text-slate-800 mb-1.5">
+                            <span>Policy Repo Rate / Benchmark Interest Rate</span>
+                            <span id="policy-rate-val" class="text-sm font-mono font-bold text-blue-600">6.50%</span>
+                        </div>
+                        <input type="range" id="slider-repo-rate" min="3.00" max="11.00" step="0.25" value="6.50" 
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                            oninput="updatePolicySimulator()">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-1">
+                            <span>3.00% (Accommodative)</span>
+                            <span>6.50%</span>
+                            <span>11.00% (Ultra-Hawkish)</span>
+                        </div>
+                    </div>
+
+                    <!-- Lever 2: Cash Reserve Ratio (CRR) -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs font-semibold text-slate-800 mb-1.5">
+                            <span>Cash Reserve Ratio (CRR) / Reserve Requirement</span>
+                            <span id="policy-crr-val" class="text-sm font-mono font-bold text-indigo-600">4.50%</span>
+                        </div>
+                        <input type="range" id="slider-crr" min="3.00" max="8.00" step="0.25" value="4.50" 
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                            oninput="updatePolicySimulator()">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-1">
+                            <span>3.0% (Injected Liquidity)</span>
+                            <span>4.5%</span>
+                            <span>8.0% (Mopped Liquidity)</span>
+                        </div>
+                    </div>
+
+                    <!-- Lever 3: Quantitative Stance -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs font-semibold text-slate-800 mb-1.5">
+                            <span>Balance Sheet Operation (OMOs)</span>
+                            <span id="policy-stance-label" class="text-xs font-mono font-bold text-slate-700">Neutral Rollover</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setStance('easing')" id="stance-easing" class="stance-btn py-2 text-center rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">
+                                QE (Easing)
+                            </button>
+                            <button type="button" onclick="setStance('neutral')" id="stance-neutral" class="stance-btn py-2 text-center rounded-lg text-xs font-semibold border-2 border-blue-600 bg-blue-50 text-blue-700">
+                                Neutral
+                            </button>
+                            <button type="button" onclick="setStance('tightening')" id="stance-tightening" class="stance-btn py-2 text-center rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">
+                                QT (Tightening)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Macro Stance Assessment Alert Box -->
+                    <div id="stance-summary-box" class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs">
+                        <div class="font-bold text-blue-900 flex items-center mb-1">
+                            <i class="fa-solid fa-scale-balanced mr-1.5"></i> Stance Diagnostic:
+                        </div>
+                        <p id="stance-description" class="text-blue-800 text-[11px] leading-relaxed">
+                            Calibrated neutral posture. Central bank prioritizes anchoring inflation expectations at 4.0% while safeguarding trend GDP growth.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Forecasted Economic Outcome (7 cols) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Projected 12-Month Macro Transmission</h3>
+
+                    <!-- 4 Simulated Output Metrics -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <span class="text-[11px] text-slate-500 block mb-1">Projected CPI Inflation</span>
+                            <span id="sim-cpi" class="text-xl font-bold font-mono text-emerald-600">4.5%</span>
+                            <span id="sim-cpi-status" class="text-[10px] text-emerald-700 font-medium block mt-0.5">Anchored</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <span class="text-[11px] text-slate-500 block mb-1">GDP Growth Rate</span>
+                            <span id="sim-gdp" class="text-xl font-bold font-mono text-slate-900">6.4%</span>
+                            <span id="sim-gdp-status" class="text-[10px] text-slate-500 font-medium block mt-0.5">Trend Potential</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <span class="text-[11px] text-slate-500 block mb-1">Corporate Borrowing Cost</span>
+                            <span id="sim-borrowing" class="text-xl font-bold font-mono text-slate-900">9.25%</span>
+                            <span class="text-[10px] text-slate-500 font-medium block mt-0.5">Repo + 275 bps</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <span class="text-[11px] text-slate-500 block mb-1">Currency Pressure</span>
+                            <span id="sim-currency" class="text-xl font-bold font-mono text-blue-600">Stable</span>
+                            <span class="text-[10px] text-blue-700 font-medium block mt-0.5">Yield Advantage</span>
+                        </div>
+                    </div>
+
+                    <!-- Policy Tradeoff Radar Chart -->
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-semibold text-slate-700">Macro Trade-off Balance Radar</span>
+                            <span class="text-[11px] text-slate-500">Scale: 0 (Severe Stress) to 100 (Optimal Balance)</span>
+                        </div>
+                        <div class="h-64 w-full">
+                            <canvas id="policyRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CASE STUDIES & EMPIRICAL CONTEXT -->
+        <section id="case-studies" class="space-y-6 pt-4">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold text-amber-600 tracking-widest uppercase bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                    Empirical Precedents
+                </span>
+                <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Real-World Case Studies & Historical Lessons</h2>
+                <p class="text-sm text-slate-600">
+                    Applying macroeconomic theory to modern and historical inflationary crises.
+                </p>
+            </div>
+
+            <!-- 3 Case Study Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Case 1: Post-Pandemic Bullwhip -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-blue-100 text-blue-800">2021 – 2023</span>
+                            <span class="text-slate-400 text-xs">Global Arena</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">The Great Post-Pandemic Bullwhip & Fiscal Surge</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            A classic convergence of simultaneous Demand-Pull and Cost-Push drivers. Massive emergency fiscal stimulus checks boosted disposable incomes while lockdown factory closures, semiconductor crunches, and maritime shipping bottlenecks crushed aggregate supply.
+                        </p>
+                        <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1">
+                            <span class="font-semibold text-slate-800">BBA Analytical Takeaway:</span>
+                            <p class="text-slate-600 text-[11px]">
+                                Demonstrated the "Bullwhip Effect" in global supply networks: inventory hoarding magnified raw-material demand imbalances downstream.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+                        <span class="text-slate-500">Peak US/Euro CPI:</span>
+                        <span class="font-mono font-bold text-rose-600">9.1% – 10.6%</span>
+                    </div>
+                </div>
+
+                <!-- Case 2: 1970s Oil Shocks -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-amber-100 text-amber-800">1973 – 1979</span>
+                            <span class="text-slate-400 text-xs">Historical Precedent</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">The OPEC Oil Shocks & Volcker Disinflation</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            The definitive case study in Cost-Push Stagflation. OPEC oil embargoes quadrupled crude oil costs, forcing a massive inward shift in global Aggregate Supply. Inflation decoupled from economic expansion as unemployment soared concurrently.
+                        </p>
+                        <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1">
+                            <span class="font-semibold text-slate-800">BBA Analytical Takeaway:</span>
+                            <p class="text-slate-600 text-[11px]">
+                                Inflation expectations became unanchored until Fed Chairman Paul Volcker raised the Fed Funds Rate to 20%, inducing deliberate recession to break psychological inertia.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+                        <span class="text-slate-500">Peak Terminal Rate:</span>
+                        <span class="font-mono font-bold text-amber-700">20.0% (1981)</span>
+                    </div>
+                </div>
+
+                <!-- Case 3: Emerging Market Imported Inflation -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded text-[11px] font-bold font-mono bg-purple-100 text-purple-800">2022 – 2024</span>
+                            <span class="text-slate-400 text-xs">Emerging Markets</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Imported Inflation & Currency Depreciation</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Developing economies faced twin deficits. As the US Federal Reserve aggressively tightened, capital flight to safe-haven dollars triggered rapid depreciation of domestic currencies, making USD-denominated crude oil, fertilizers, and wheat devastatingly expensive.
+                        </p>
+                        <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1">
+                            <span class="font-semibold text-slate-800">BBA Analytical Takeaway:</span>
+                            <p class="text-slate-600 text-[11px]">
+                                Small open economies lack independent monetary insulation; central banks must hike domestic interest rates to defend currency parities and stem imported cost spikes.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+                        <span class="text-slate-500">FX Pass-Through:</span>
+                        <span class="font-mono font-bold text-purple-600">High Elasticity</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: METHODOLOGY, FORMULAS & ACADEMIC GLOSSARY -->
+        <section class="bg-slate-100 rounded-2xl p-6 border border-slate-300/80 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center">
+                <i class="fa-solid fa-book-open mr-2 text-blue-600"></i> Academic Formulas & Theoretical Glossary
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <span class="font-bold text-slate-800 block mb-1">Fisher Equation of Nominal Rates</span>
+                    <p class="font-mono text-blue-700 bg-blue-50 p-2 rounded mb-2 text-center text-sm">
+                        i = r + πᵉ
+                    </p>
+                    <p class="text-slate-600 text-[11px]">
+                        Where <strong>i</strong> = nominal interest rate, <strong>r</strong> = real interest rate, and <strong>πᵉ</strong> = expected rate of inflation.
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <span class="font-bold text-slate-800 block mb-1">Classical Quantity Theory of Money</span>
+                    <p class="font-mono text-indigo-700 bg-indigo-50 p-2 rounded mb-2 text-center text-sm">
+                        M · V = P · Y
+                    </p>
+                    <p class="text-slate-600 text-[11px]">
+                        <strong>M</strong> = Money Supply, <strong>V</strong> = Velocity of Money, <strong>P</strong> = Price Level, <strong>Y</strong> = Real GDP Output. Assuming constant V and Y, ΔM directly drives ΔP.
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <span class="font-bold text-slate-800 block mb-1">Consumer Price Index (Laspeyres Base)</span>
+                    <p class="font-mono text-emerald-700 bg-emerald-50 p-2 rounded mb-2 text-center text-sm">
+                        CPI = (∑ Pₜ·Q₀ / ∑ P₀·Q₀) × 100
+                    </p>
+                    <p class="text-slate-600 text-[11px]">
+                        Compares the nominal expenditure needed to purchase a standardized representative base-year basket of goods and services at current prices.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-xs border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="space-y-1 text-center md:text-left">
+                    <span class="text-base font-bold text-white tracking-wide">INFLATION DRIVE</span>
+                    <p class="text-slate-400 text-xs">Bachelor of Business Administration (BBA) Second Year Research Project</p>
+                </div>
+                <div class="flex items-center space-x-6 text-slate-300">
+                    <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+                    <a href="#drivers" class="hover:text-white transition-colors">Drivers</a>
+                    <a href="#calculator" class="hover:text-white transition-colors">Calculator</a>
+                    <a href="#policy-sandbox" class="hover:text-white transition-colors">Policy Engine</a>
+                    <button onclick="openSummaryModal()" class="text-blue-400 hover:text-blue-300 font-semibold underline">View Summary Sheet</button>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-3">
+                <p>© 2024–2026 Academic Submission. Prepared for Evaluation under Faculty of Management Studies.</p>
+                <div class="flex space-x-4">
+                    <span>Citation: Harvard Academic Style</span>
+                    <span>•</span>
+                    <span>Standard Macroeconomic Modeling</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: EXECUTIVE PROJECT SUMMARY (PRINTABLE / EXPORTABLE) -->
+    <div id="summaryModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6 custom-scrollbar text-slate-800">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-[11px] font-bold font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 uppercase">
+                        BBA Project Briefing Dossier
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Inflation Drive: Executive Summary Memo</h2>
+                    <p class="text-xs text-slate-500">Student Submission Reference Document | Subject Code: BBA-204</p>
+                </div>
+                <button onclick="closeSummaryModal()" class="text-slate-400 hover:text-slate-700 text-lg p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body: Executive Summary Layout -->
+            <div class="space-y-4 text-xs leading-relaxed text-slate-700">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">1. Problem Statement & Research Thesis</h4>
+                    <p>
+                        Inflation represents persistent deterioration in the purchasing power of money. In business management, unchecked inflation impairs capital budgeting, shrinks gross operating margins for price-taking firms, and redistributes wealth arbitrarily from creditors to debtors. This project examines the transmission from macroeconomic shocks to microeconomic corporate performance.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">2. Key Primary Findings</h4>
+                        <ul class="list-disc list-inside space-y-1 text-[11px]">
+                            <li><strong>Dual Shocks:</strong> The 2021–2023 surge proved demand stimulus in supply-constrained regimes creates acute inflation spirals.</li>
+                            <li><strong>Margin Compression:</strong> Small and Medium Enterprises (SMEs) face 300–450 bps greater EBITDA erosion than large-cap conglomerates during raw-material shocks.</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">3. Policy Recommendations</h4>
+                        <ul class="list-disc list-inside space-y-1 text-[11px]">
+                            <li><strong>Preemptive Anchoring:</strong> Central banks must act before 1-year consumer expectations become self-fulfilling.</li>
+                            <li><strong>Fiscal Coordination:</strong> Targeted supply subsidies (strategic oil reserves, input tax rationalization) outperform broad stimulus.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">4. Strategic Checklist for Corporate Managers</h4>
+                    <ol class="list-decimal list-inside space-y-1 text-[11px]">
+                        <li>Incorporate dynamic inflation escalator clauses in client multi-year supply contracts.</li>
+                        <li>Transition inventory from pure Just-In-Time (JIT) to strategic buffer stocking for critical, volatile inputs.</li>
+                        <li>Lock in long-term fixed-rate debt structures prior to central bank rate-hiking cycles.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex justify-between items-center pt-4 border-t border-slate-200 text-xs">
+                <span class="text-slate-400 font-mono text-[11px]">Authored for BBA Macroeconomics Evaluation</span>
+                <div class="flex space-x-2">
+                    <button onclick="window.print()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold transition-colors">
+                        <i class="fa-solid fa-print mr-1"></i> Print / Save as PDF
+                    </button>
+                    <button onclick="closeSummaryModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Global State
+        let currentCurrency = '₹';
+        let ppChartInstance = null;
+        let cpiDecompositionInstance = null;
+        let policyRadarInstance = null;
+        let currentQuantitativeStance = 'neutral'; // 'easing', 'neutral', 'tightening'
+
+        // Window Load Initializer
+        window.onload = function() {
+            initCalculators();
+            initCharts();
+            updatePolicySimulator();
+        };
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Currency Switcher
+        function setCurrency(symbol) {
+            currentCurrency = symbol;
+            const inrBtn = document.getElementById('curr-inr');
+            const usdBtn = document.getElementById('curr-usd');
+            const symbolIndicator = document.getElementById('input-currency-symbol');
+            const currencyText = document.getElementById('current-currency-indicator');
+
+            if (symbol === '₹') {
+                inrBtn.className = "px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition-all";
+                usdBtn.className = "px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all";
+                currencyText.innerText = "Currency: ₹ (INR)";
+                // Adjust default amount if it's currently at USD scale
+                if (parseFloat(document.getElementById('calc-principal').value) <= 50000) {
+                    document.getElementById('calc-principal').value = 1000000;
+                }
+            } else {
+                usdBtn.className = "px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition-all";
+                inrBtn.className = "px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all";
+                currencyText.innerText = "Currency: $ (USD)";
+                if (parseFloat(document.getElementById('calc-principal').value) >= 500000) {
+                    document.getElementById('calc-principal').value = 50000;
+                }
+            }
+            symbolIndicator.innerText = symbol;
+            calculatePurchasingPower();
+        }
+
+        // Summary Modal Functions
+        function openSummaryModal() {
+            document.getElementById('summaryModal').classList.remove('hidden');
+        }
+        function closeSummaryModal() {
+            document.getElementById('summaryModal').classList.add('hidden');
+        }
+
+        // Tab Switching for Impact Matrix
+        function switchImpactTab(tabKey) {
+            // Hide all tabs
+            document.querySelectorAll('.impact-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Reset tab button styles
+            const btnKeys = ['corporate', 'consumer', 'markets'];
+            btnKeys.forEach(key => {
+                const btn = document.getElementById(`tab-btn-${key}`);
+                btn.className = "px-5 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900";
+            });
+
+            // Activate chosen tab
+            document.getElementById(`tab-content-${tabKey}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
+            activeBtn.className = "px-5 py-2 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm";
+        }
+
+        // SECTION 3: PURCHASING POWER CALCULATOR LOGIC
+        function initCalculators() {
+            const principalInput = document.getElementById('calc-principal');
+            const inflationInput = document.getElementById('calc-inflation');
+            const yearsInput = document.getElementById('calc-years');
+
+            principalInput.addEventListener('input', calculatePurchasingPower);
+            inflationInput.addEventListener('input', function() {
+                document.getElementById('display-inflation').innerText = this.value + '%';
+                calculatePurchasingPower();
+            });
+            yearsInput.addEventListener('input', function() {
+                document.getElementById('display-years').innerText = this.value + (this.value == 1 ? ' Year' : ' Years');
+                calculatePurchasingPower();
+            });
+
+            calculatePurchasingPower();
+        }
+
+        function formatMoney(amount, currency) {
+            return currency + ' ' + Math.round(amount).toLocaleString();
+        }
+
+        function calculatePurchasingPower() {
+            const principal = parseFloat(document.getElementById('calc-principal').value) || 0;
+            const inflationRate = parseFloat(document.getElementById('calc-inflation').value) / 100;
+            const years = parseInt(document.getElementById('calc-years').value) || 1;
+
+            // Display principal formatted
+            document.getElementById('display-principal').innerText = formatMoney(principal, currentCurrency);
+
+            // Rule of 72
+            const r72Years = (72 / (inflationRate * 100)).toFixed(1);
+            document.getElementById('r72-rate').innerText = (inflationRate * 100).toFixed(1) + '%';
+            document.getElementById('r72-years').innerText = r72Years + ' years';
+
+            // Real purchasing power formula: P_real = P0 / (1 + i)^t
+            const realValue = principal / Math.pow(1 + inflationRate, years);
+            const lossPercent = ((principal - realValue) / principal) * 100;
+            // Cost of same basket in year T: P_future = P0 * (1 + i)^t
+            const futureCost = principal * Math.pow(1 + inflationRate, years);
+
+            document.getElementById('calc-real-value').innerText = formatMoney(realValue, currentCurrency);
+            document.getElementById('calc-loss-pct').innerText = '-' + lossPercent.toFixed(1) + '%';
+            document.getElementById('calc-future-cost').innerText = formatMoney(futureCost, currentCurrency);
+
+            // Update Chart Data Points
+            updatePurchasingPowerChart(principal, inflationRate, years);
+        }
+
+        // SECTION 5: CENTRAL BANK MONETARY POLICY SIMULATOR LOGIC
+        function setStance(stance) {
+            currentQuantitativeStance = stance;
+            document.querySelectorAll('.stance-btn').forEach(btn => {
+                btn.className = "stance-btn py-2 text-center rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+            });
+
+            const activeBtn = document.getElementById(`stance-${stance}`);
+            activeBtn.className = "stance-btn py-2 text-center rounded-lg text-xs font-semibold border-2 border-blue-600 bg-blue-50 text-blue-700";
+
+            const labelMap = {
+                'easing': 'Quantitative Easing (Asset Purchases)',
+                'neutral': 'Neutral Rollover (Passive Balance Sheet)',
+                'tightening': 'Quantitative Tightening (Balance Sheet Runoff)'
+            };
+            document.getElementById('policy-stance-label').innerText = labelMap[stance];
+            updatePolicySimulator();
+        }
+
+        function resetPolicyDefaults() {
+            document.getElementById('slider-repo-rate').value = 6.50;
+            document.getElementById('slider-crr').value = 4.50;
+            setStance('neutral');
+        }
+
+        function updatePolicySimulator() {
+            const repoRate = parseFloat(document.getElementById('slider-repo-rate').value);
+            const crr = parseFloat(document.getElementById('slider-crr').value);
+
+            document.getElementById('policy-rate-val').innerText = repoRate.toFixed(2) + '%';
+            document.getElementById('policy-crr-val').innerText = crr.toFixed(2) + '%';
+
+            // Neutral baseline: Repo 6.50%, CRR 4.50%
+            const deltaRepo = repoRate - 6.50;
+            const deltaCrr = crr - 4.50;
+
+            let stanceModifier = 0;
+            if (currentQuantitativeStance === 'tightening') stanceModifier = 0.5;
+            if (currentQuantitativeStance === 'easing') stanceModifier = -0.5;
+
+            // Theoretical economic response modeling:
+            // High repo + high CRR cooling down inflation, slowing GDP
+            let projectedCPI = 5.2 - (deltaRepo * 0.45) - (deltaCrr * 0.3) - (stanceModifier * 0.4);
+            projectedCPI = Math.max(1.5, Math.min(12.0, projectedCPI));
+
+            let projectedGDP = 6.8 - (deltaRepo * 0.35) - (deltaCrr * 0.25) - (stanceModifier * 0.35);
+            projectedGDP = Math.max(1.8, Math.min(9.5, projectedGDP));
+
+            let borrowingCost = repoRate + 2.75 + (deltaCrr * 0.2);
+
+            // Update UI
+            const cpiEl = document.getElementById('sim-cpi');
+            const cpiStatusEl = document.getElementById('sim-cpi-status');
+            cpiEl.innerText = projectedCPI.toFixed(1) + '%';
+
+            if (projectedCPI <= 4.2) {
+                cpiEl.className = "text-xl font-bold font-mono text-emerald-600";
+                cpiStatusEl.innerText = "Anchored Target";
+                cpiStatusEl.className = "text-[10px] text-emerald-700 font-medium block mt-0.5";
+            } else if (projectedCPI <= 6.0) {
+                cpiEl.className = "text-xl font-bold font-mono text-amber-600";
+                cpiStatusEl.innerText = "Elevated Band";
+                cpiStatusEl.className = "text-[10px] text-amber-700 font-medium block mt-0.5";
+            } else {
+                cpiEl.className = "text-xl font-bold font-mono text-rose-600";
+                cpiStatusEl.innerText = "Inflation Surge";
+                cpiStatusEl.className = "text-[10px] text-rose-700 font-medium block mt-0.5";
+            }
+
+            document.getElementById('sim-gdp').innerText = projectedGDP.toFixed(1) + '%';
+            document.getElementById('sim-borrowing').innerText = borrowingCost.toFixed(2) + '%';
+
+            const currStatusEl = document.getElementById('sim-currency');
+            if (repoRate >= 7.25) {
+                currStatusEl.innerText = "Appreciating";
+                currStatusEl.className = "text-xl font-bold font-mono text-emerald-600";
+            } else if (repoRate <= 5.0) {
+                currStatusEl.innerText = "Depreciating";
+                currStatusEl.className = "text-xl font-bold font-mono text-rose-600";
+            } else {
+                currStatusEl.innerText = "Resilient / Stable";
+                currStatusEl.className = "text-xl font-bold font-mono text-blue-600";
+            }
+
+            // Diagnostic Narrative
+            const descEl = document.getElementById('stance-description');
+            if (repoRate > 7.5 || (repoRate >= 7.0 && currentQuantitativeStance === 'tightening')) {
+                descEl.innerText = "Aggressive Hawkish Tightening: Priority is crushing inflation expectations. Substantial downside risk to GDP growth and SME capex financing due to restrictive borrowing costs.";
+            } else if (repoRate < 5.5 || (repoRate <= 6.0 && currentQuantitativeStance === 'easing')) {
+                descEl.innerText = "Accommodative Dovish Stance: Central bank stimulus encourages cheap commercial bank credit and employment, but risks fueling second-round demand-pull inflation and weakening the currency.";
+            } else {
+                descEl.innerText = "Calibrated Neutral Stance: Balances price stabilization near the 4.0% benchmark corridor with trend potential GDP output.";
+            }
+
+            // Update Radar Chart Scores (0 to 100)
+            updatePolicyRadar(projectedCPI, projectedGDP, borrowingCost, repoRate);
+        }
+
+        // CHART INITIALIZATIONS
+        function initCharts() {
+            // Chart 1: Historical CPI Decomposition
+            const ctxDecomp = document.getElementById('cpiDecompositionChart').getContext('2d');
+            cpiDecompositionInstance = new Chart(ctxDecomp, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1 2021', 'Q3 2021', 'Q1 2022 (Peak Shock)', 'Q3 2022', 'Q1 2023', 'Q3 2023', 'Q1 2024 (Normalizing)'],
+                    datasets: [
+                        {
+                            label: 'Energy & Fuel Shock',
+                            data: [1.2, 2.5, 4.3, 3.8, 1.9, 0.4, 0.2],
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Food & Staples Surge',
+                            data: [0.9, 1.4, 2.7, 3.1, 2.6, 2.1, 1.8],
+                            backgroundColor: '#10b981',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Core Services & Wage Pressure',
+                            data: [1.5, 1.9, 2.4, 2.9, 3.2, 2.7, 2.2],
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { font: { size: 11 } }
+                        },
+                        y: {
+                            stacked: true,
+                            title: { display: true, text: 'Contribution to Headline Inflation (% YoY)', font: { size: 11 } },
+                            grid: { color: '#f1f5f9' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, family: 'Plus Jakarta Sans' } } },
+                        tooltip: { mode: 'index', intersect: false }
+                    }
+                }
+            });
+
+            // Chart 2: Purchasing Power Decay
+            const ctxPP = document.getElementById('purchasingPowerChart').getContext('2d');
+            ppChartInstance = new Chart(ctxPP, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'Uninvested Cash Real Value',
+                            data: [],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                            fill: true,
+                            tension: 0.3,
+                            borderWidth: 2.5,
+                            pointRadius: 2
+                        },
+                        {
+                            label: 'Baseline Nominal Face Value',
+                            data: [],
+                            borderColor: '#94a3b8',
+                            borderDash: [5, 5],
+                            borderWidth: 1.5,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94a3b8', font: { size: 10 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                            ticks: {
+                                color: '#94a3b8',
+                                font: { size: 10 },
+                                callback: function(value) {
+                                    return currentCurrency + ' ' + (value >= 1000 ? (value / 1000).toFixed(0) + 'k' : value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 10 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatMoney(context.raw, currentCurrency);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Policy Radar
+            const ctxRadar = document.getElementById('policyRadarChart').getContext('2d');
+            policyRadarInstance = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Price Stability', 'GDP Momentum', 'Corporate Margin Health', 'Currency Resilience', 'Debt Service Safety'],
+                    datasets: [{
+                        label: 'Current Macro Equilibrium Score',
+                        data: [70, 75, 65, 80, 70],
+                        backgroundColor: 'rgba(59, 130, 246, 0.25)',
+                        borderColor: '#2563eb',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#1d4ed8'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 20,
+                            max: 100,
+                            ticks: { display: false, stepSize: 20 },
+                            grid: { color: '#e2e8f0' },
+                            angleLines: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 10, weight: '600' }, color: '#334155' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updatePurchasingPowerChart(principal, inflationRate, years) {
+            if (!ppChartInstance) return;
+
+            const labels = [];
+            const realData = [];
+            const nominalData = [];
+
+            for (let t = 0; t <= years; t++) {
+                labels.push('Yr ' + t);
+                const realVal = principal / Math.pow(1 + inflationRate, t);
+                realData.push(Math.round(realVal));
+                nominalData.push(principal);
+            }
+
+            ppChartInstance.data.labels = labels;
+            ppChartInstance.data.datasets[0].data = realData;
+            ppChartInstance.data.datasets[1].data = nominalData;
+            ppChartInstance.update();
+        }
+
+        function updatePolicyRadar(cpi, gdp, borrowingCost, repoRate) {
+            if (!policyRadarInstance) return;
+
+            // Score Calculations (0 to 100)
+            // Price stability: ideal near 4.0%
+            let priceStability = 100 - Math.abs(cpi - 4.0) * 16;
+            priceStability = Math.max(25, Math.min(95, priceStability));
+
+            // GDP Momentum: ideal around 7%
+            let gdpScore = (gdp / 7.5) * 85;
+            gdpScore = Math.max(25, Math.min(95, gdpScore));
+
+            // Margin Health: high borrowing hurts margins
+            let marginHealth = 95 - (borrowingCost - 7) * 9;
+            marginHealth = Math.max(25, Math.min(95, marginHealth));
+
+            // Currency strength: higher repo increases score
+            let currencyScore = (repoRate / 9.0) * 85;
+            currencyScore = Math.max(30, Math.min(95, currencyScore));
+
+            // Debt Safety: lower borrowing cost means safer servicing
+            let debtSafety = 100 - (borrowingCost * 7.5);
+            debtSafety = Math.max(25, Math.min(95, debtSafety));
+
+            policyRadarInstance.data.datasets[0].data = [
+                Math.round(priceStability),
+                Math.round(gdpScore),
+                Math.round(marginHealth),
+                Math.round(currencyScore),
+                Math.round(debtSafety)
+            ];
+            policyRadarInstance.update();
+        }
+    </script>
+</body>
+</html>
